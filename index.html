@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>mazenalmoataz | MCoDeX</title>
+<meta name="description" content="Luxury portfolio website for mazenalmoataz - Student, developer, and creator showcasing academic achievements, projects, and future ambitions.">
+<meta name="keywords" content="Student Portfolio, Developer, Web Development, Projects, mazenalmoataz, MCoDeX">
+<meta name="author" content="mazenalmoataz">
+<meta name="theme-color" content="#0d0d0d">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0d0d'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-size='34' fill='%23d4af37' font-family='Georgia'%3EM%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#0b0b0b;
+    --surface:#161616;
+    --surface2:#202020;
+    --gold:#d4af37;
+    --gold-light:#f3ddb0;
+    --text:#f6f6f6;
+    --muted:#bdbdbd;
+    --border:rgba(212,175,55,.22);
+    --shadow:0 20px 60px rgba(0,0,0,.45);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,sans-serif;
+    display:flex;
+    min-height:100vh;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+    radial-gradient(circle at top right, rgba(212,175,55,.08), transparent 35%),
+    radial-gradient(circle at bottom left, rgba(212,175,55,.06), transparent 30%);
+}
+
+h1,h2,h3,h4{
+    font-family:"Cormorant Garamond",serif;
+    letter-spacing:.5px;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.sidebar{
+    width:310px;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    background:#090909;
+    border-right:1px solid var(--border);
+    padding:45px 28px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.profile{
+    text-align:center;
+}
+
+.avatar{
+    width:160px;
+    height:160px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(145deg,#444,#111);
+    border:3px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:60px;
+    color:var(--gold);
+}
+
+.profile h1{
+    margin-top:25px;
+    font-size:2.2rem;
+}
+
+.profile p{
+    color:var(--gold);
+    letter-spacing:3px;
+    margin-top:10px;
+}
+
+nav{
+    margin-top:45px;
+}
+
+nav a{
+    display:block;
+    padding:11px 0;
+    color:#ddd;
+    transition:.35s;
+}
+
+nav a:hover{
+    color:var(--gold);
+    transform:translateX(8px);
+}
+
+.sidebar-footer{
+    color:#888;
+    font-size:.9rem;
+}
+
+main{
+    margin-left:310px;
+    width:calc(100% - 310px);
+}
+
+section{
+    padding:90px 9%;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+}
+
+.hero h2{
+    font-size:4rem;
+    line-height:1;
+}
+
+.hero span{
+    color:var(--gold);
+}
+
+.hero p{
+    margin:30px 0;
+    font-size:1.15rem;
+    color:var(--muted);
+    max-width:650px;
+}
+
+.btn{
+    display:inline-block;
+    padding:16px 34px;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    transition:.35s;
+    font-weight:600;
+}
+
+.btn:hover{
+    background:var(--gold);
+    color:#000;
+}
+
+.section-title{
+    font-size:2.7rem;
+    margin-bottom:15px;
+}
+
+.section-sub{
+    color:var(--muted);
+    margin-bottom:40px;
+}
+
+.card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:28px;
+    box-shadow:var(--shadow);
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.photo{
+    aspect-ratio:1;
+    border-radius:18px;
+    background:linear-gradient(145deg,#333,#111);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:var(--gold);
+    font-size:50px;
+}
+
+.skills{
+    display:grid;
+    gap:22px;
+}
+
+.skill label{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+}
+
+.bar{
+    background:#2b2b2b;
+    border-radius:20px;
+    overflow:hidden;
+    height:10px;
+}
+
+.bar span{
+    display:block;
+    height:100%;
+    background:linear-gradient(to right,var(--gold),#ffe7a5);
+}
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.thumb{
+    height:170px;
+    border-radius:12px;
+    background:linear-gradient(145deg,#363636,#161616);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold);
+    margin-bottom:18px;
+}
+
+.project a{
+    color:var(--gold);
+    display:inline-block;
+    margin-top:14px;
+}
+
+.timeline{
+    display:grid;
+    gap:20px;
+}
+
+.timeline-item{
+    border-left:3px solid var(--gold);
+    padding-left:22px;
+}
+
+.service-grid,
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.price{
+    color:var(--gold);
+    font-size:2rem;
+    margin:15px 0;
+    font-family:"Cormorant Garamond",serif;
+}
+
+.contact-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+form{
+    display:grid;
+    gap:18px;
+}
+
+input,textarea{
+    background:#111;
+    color:white;
+    border:1px solid #444;
+    padding:15px;
+    border-radius:10px;
+}
+
+textarea{
+    min-height:140px;
+    resize:vertical;
+}
+
+button{
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    padding:15px;
+    cursor:pointer;
+    transition:.35s;
+}
+
+button:hover{
+    background:var(--gold);
+    color:#000;
+}
+
+.socials{
+    margin-top:25px;
+    display:flex;
+    gap:18px;
+    font-size:1.6rem;
+}
+
+.socials a{
+    width:48px;
+    height:48px;
+    border:1px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    transition:.35s;
+}
+
+.socials a:hover{
+    background:var(--gold);
+    color:#000;
+}
+
+.fade{
+    opacity:0;
+    transform:translateY(35px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:none;
+}
+
+footer{
+    padding:40px;
+    text-align:center;
+    color:#888;
+}
+
+@media(max-width:960px){
+
+.sidebar{
+    position:relative;
+    width:100%;
+    height:auto;
+}
+
+main{
+    width:100%;
+    margin:0;
+}
+
+body{
+    display:block;
+}
+
+.about-grid,
+.contact-wrap{
+    grid-template-columns:1fr;
+}
+
+.hero{
+    min-height:auto;
+    padding-top:60px;
+}
+
+.hero h2{
+    font-size:3rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+<div>
+
+<div class="profile">
+<div class="avatar">M</div>
+<h1>mazenalmoataz</h1>
+<p>MCoDeX</p>
+</div>
+
+<nav>
+<a href="#hero">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#education">Education</a>
+<a href="#experience">Experience</a>
+<a href="#services">Services</a>
+<a href="#testimonials">Testimonials</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</div>
+
+<div class="sidebar-footer">
+Building tomorrow with curiosity, creativity, and code.
+</div>
+
+</aside>
+
+<main>
+
+<section class="hero fade" id="hero">
+
+<div>
+
+<h2>Hi, I'm <span>mazenalmoataz</span></h2>
+
+<p>
+An ambitious student developer transforming ideas into elegant digital experiences while continuously learning, building, and preparing for the next generation of technology.
+</p>
+
+<a class="btn" href="#projects">Explore My Work</a>
+
+</div>
+
+</section>
+
+<section id="about" class="fade">
+
+<h2 class="section-title">About Me</h2>
+<p class="section-sub">Passionate learner with a strong curiosity for technology.</p>
+
+<div class="about-grid">
+
+<div class="photo">
+📷
+</div>
+
+<div class="card">
+
+<p>
+I'm a student who enjoys turning classroom knowledge into practical projects that solve real problems. Every assignment becomes an opportunity to improve my technical skills, creativity, and teamwork.
+</p>
+
+<br>
+
+<p>
+My goal is to grow into a developer who creates meaningful products, contributes to innovative teams, and never stops learning new technologies.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="skills" class="fade">
+
+<h2 class="section-title">Skills & Tools</h2>
+
+<div class="skills">
+
+<div class="skill">
+<label><span>HTML & CSS</span><span>95%</span></label>
+<div class="bar"><span style="width:95%"></span></div>
+</div>
+
+<div class="skill">
+<label><span>JavaScript</span><span>30%</span></label>
+<div class="bar"><span style="width:30%"></span></div>
+</div>
+
+<div class="skill">
+<label><span>Python</span><span>0%</span></label>
+<div class="bar"><span style="width:0%"></span></div>
+</div>
+
+<div class="skill">
+<label><span>Git & GitHub</span><span>0%</span></label>
+<div class="bar"><span style="width:0%"></span></div>
+</div>
+
+<div class="skill">
+<label><span>UI Design</span><span>0%</span></label>
+<div class="bar"><span style="width:0%"></span></div>
+</div>
+
+</div>
+
+</section>
+
+<section id="projects" class="fade">
+
+<h2 class="section-title">Projects</h2>
+
+<div class="projects-grid">
+
+<div class="card project">
+
+<div class="thumb">Project Image</div>
+
+<h3>Campus Event Portal</h3>
+
+<p>
+A responsive web platform that helps students discover, organize, and register for university events.
+</p>
+
+<a href="#">View Project →</a>
+
+</div>
+
+<div class="card project">
+
+<div class="thumb">Project Image</div>
+
+<h3>Study Planner</h3>
+
+<p>
+A productivity dashboard featuring schedules, reminders, and goal tracking for academic success.
+</p>
+
+<a href="#">View Project →</a>
+
+</div>
+
+<div class="card project">
+
+<div class="thumb">Project Image</div>
+
+<h3>Portfolio Website</h3>
+
+<p>
+A premium responsive portfolio highlighting design quality, accessibility, and performance.
+</p>
+
+<a href="#">View Project →</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="education" class="fade">
+
+<h2 class="section-title">Education</h2>
+
+<div class="timeline">
+
+<div class="card timeline-item">
+<h3>Bachelor's Degree (In Progress)</h3>
+<p>Focused on software development, programming fundamentals, databases, and networking.</p>
+</div>
+
+<div class="card timeline-item">
+<h3>Relevant Coursework</h3>
+<p>Data Structures, Algorithms, Web Development, Object-Oriented Programming, UI/UX Principles.</p>
+</div>
+
+<div class="card timeline-item">
+<h3>Certifications</h3>
+<p>Completed online learning in responsive web design, version control, and modern JavaScript.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="experience" class="fade">
+
+<h2 class="section-title">Experience</h2>
+
+<div class="timeline">
+
+<div class="card timeline-item">
+<h3>Freelance Student Developer</h3>
+<strong>Independent Projects • 2024 – Present</strong>
+<p>Created responsive websites, collaborated with classmates, and practiced real-world client communication.</p>
+</div>
+
+<div class="card timeline-item">
+<h3>Academic Team Projects</h3>
+<strong>University • 2023 – Present</strong>
+<p>Worked in collaborative development teams using Git, agile workflows, and presentation skills.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="services" class="fade">
+
+<h2 class="section-title">Services</h2>
+
+<div class="service-grid">
+
+<div class="card">
+<h3>Portfolio Websites</h3>
+<div class="price">From $100</div>
+<p>Modern personal websites designed with responsiveness and elegant presentation.</p>
+</div>
+
+<div class="card">
+<h3>Frontend Development</h3>
+<div class="price">From $150</div>
+<p>Clean HTML, CSS, JavaScript, and responsive interface implementation.</p>
+</div>
+
+<div class="card">
+<h3>Student Projects</h3>
+<div class="price">Custom</div>
+<p>Prototype development, UI improvements, and technical guidance for academic work.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="testimonials" class="fade">
+
+<h2 class="section-title">Testimonials</h2>
+
+<div class="testimonials">
+
+<div class="card">
+<p>"Mazen consistently delivers polished work and always looks for opportunities to improve beyond the assignment requirements."</p>
+<br>
+<strong>— Classmate</strong>
+</div>
+
+<div class="card">
+<p>"Professional attitude, thoughtful design decisions, and excellent communication throughout every collaborative project."</p>
+<br>
+<strong>— Team Member</strong>
+</div>
+
+<div class="card">
+<p>"A motivated learner who quickly adapts to new technologies and enjoys solving challenging problems."</p>
+<br>
+<strong>— Academic Mentor</strong>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="fade">
+
+<h2 class="section-title">Contact</h2>
+
+<div class="contact-wrap">
+
+<div>
+
+<p>
+Interested in collaborating, discussing projects, or simply connecting? I'd love to hear from you.
+</p>
+
+<br>
+
+<p>
+📧
+<a href="mailto:hello@mazenalmoataz.dev" style="color:var(--gold)">
+hello@mazenalmoataz.dev
+</a>
+</p>
+
+<div class="socials">
+<a href="#">⌂</a>
+<a href="#">G</a>
+<a href="#">in</a>
+<a href="#">X</a>
+</div>
+
+</div>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Email">
+
+<textarea placeholder="Your Message"></textarea>
+
+<button type="submit">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 mazenalmoataz • MCoDeX • Crafted with elegance and ambition.
+</footer>
+
+</main>
+
+<script>
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+},{threshold:.15});
+
+document.querySelectorAll(".fade").forEach(el=>{
+observer.observe(el);
+});
+
+document.querySelector("form").addEventListener("submit",function(e){
+e.preventDefault();
+alert("Thank you! This demo form is ready to be connected to your preferred backend service.");
+});
+
+</script>
+
+</body>
+</html>
